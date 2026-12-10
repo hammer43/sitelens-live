@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SiteLens Live · QR tags</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 20px; color: #0f172a; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .tag { border: 2px dashed #94a3b8; border-radius: 12px; padding: 14px; text-align: center; }
+    .tag b { display: block; font-size: 22px; margin-top: 6px; }
+    .tag span { color: #475569; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Job tags</h1>
+  <p>Print these or show them on another screen. Point the glasses view at a tag and that job's tickets pop up (Chrome on Android or Mac).</p>
+  <div id="tags" class="grid"></div>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script>
+    const assets = [
+      ["GR-B1", "Guardrail, Level 2 deck edge"],
+      ["SCAF-B2", "Scaffold tower, Level 2"],
+      ["COL-C1", "Column C1 formwork"],
+      ["LAY-A1", "Laydown area A"],
+    ];
+    const box = document.getElementById("tags");
+    for (const [code, name] of assets) {
+      const qr = qrcode(0, "M");
+      qr.addData(code);
+      qr.make();
+      const tag = document.createElement("div");
+      tag.className = "tag";
+      tag.innerHTML = qr.createImgTag(6, 8);
+      const label = document.createElement("b");
+      label.textContent = code;
+      const caption = document.createElement("span");
+      caption.textContent = name;
+      tag.append(label, caption);
+      box.append(tag);
+    }
+  </script>
+</body>
+</html>
