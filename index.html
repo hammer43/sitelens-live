@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SiteLens Live</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <b>SiteLens Live</b>
+      <span>AI-glasses ticketing on Supabase</span>
+    </div>
+    <nav>
+      <button class="tab active" data-tab="glasses">Glasses</button>
+      <button class="tab" data-tab="board">Board</button>
+      <a class="tab link" href="tags.html" target="_blank">QR tags</a>
+      <span id="live" class="live off">○ offline</span>
+    </nav>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main>
+    <section id="glasses" class="view active">
+      <div class="lens">
+        <video id="camera" autoplay playsinline muted></video>
+        <div id="nocam" class="nocam">Camera off. Tap “Start camera”.</div>
+        <div class="ring"></div>
+        <div id="looking" class="hud-top">Pick the job you’re looking at</div>
+        <div id="cards" class="hud-cards"></div>
+      </div>
+
+      <div id="assets" class="assets"></div>
+
+      <div class="controls">
+        <button id="startCam">Start camera</button>
+        <input id="title" placeholder="What’s wrong? e.g. Missing guardrail" maxlength="80">
+        <select id="severity" aria-label="Severity">
+          <option value="high">High</option>
+          <option value="medium" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <button id="report" class="primary">Report defect + photo</button>
+      </div>
+    </section>
+
+    <section id="board" class="view">
+      <div class="columns">
+        <div class="col"><h2>Open</h2><div id="col-open"></div></div>
+        <div class="col"><h2>In progress</h2><div id="col-in_progress"></div></div>
+        <div class="col"><h2>Fixed</h2><div id="col-fixed"></div></div>
+        <div class="col"><h2>Closed</h2><div id="col-closed"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="grab" hidden></canvas>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
