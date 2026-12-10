@@ -156,6 +156,9 @@ async function load() {
   state.tickets = tickets.data;
   renderAssets();
   render();
+  // Start on a job that has open tickets, so the lens shows something right away.
+  const busy = state.assets.find((a) => state.tickets.some((t) => t.asset_id === a.id && t.status !== "closed"));
+  if (busy || state.assets[0]) look((busy || state.assets[0]).id);
 }
 
 function subscribe() {

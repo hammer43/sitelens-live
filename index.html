@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>SiteLens Live</title>
+  <title>SiteLens Live · AI-glasses ticketing on Supabase</title>
+  <meta name="description" content="AI-glasses ticketing for construction sites. Look at a job and its tickets roll up into view; snap a defect with a photo and every board updates live. Built on Supabase Database, Storage and Realtime.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -55,6 +56,16 @@
       </div>
     </section>
   </main>
+
+  <section class="about">
+    <h2>How it works</h2>
+    <ol>
+      <li><b>Look at a job.</b> Point the glasses (your phone camera) at a job’s QR tag, or tap it. Its open tickets roll up in the lens.</li>
+      <li><b>Snap a defect.</b> One tap files a ticket with a photo from the camera.</li>
+      <li><b>Everyone sees it live.</b> The site board and every other pair of glasses update instantly, from open to fixed to closed.</li>
+    </ol>
+    <p><b>Supabase underneath:</b> Postgres tables with row-level security hold the jobs and tickets, Storage keeps the defect photos, and Realtime pushes every change to every screen.</p>
+  </section>
 
   <canvas id="grab" hidden></canvas>
   <script type="module" src="app.js"></script>
